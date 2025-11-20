@@ -1,0 +1,33 @@
+{% load static %}  <!-- Ajoute cette ligne en tout premier -->
+
+<head>
+    <link rel="stylesheet" href="{% static 'spaces/css/style.css' %}">
+</head>
+
+<h1>{{ space.name }}</h1>
+
+<!-- Affiche les messages de succès/erreur -->
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<h2>Tags associés</h2>
+<ul>
+    {% for tag in space.tags.all %}
+        <li>
+            {{ tag.name }} (UID: {{ tag.uid }})
+            {% if tag.nft_address %}
+                <br>NFT: <a href="https://etherscan.io/address/{{ tag.nft_address }}" target="_blank">{{ tag.nft_address|truncatechars:10 }}</a>
+            {% endif %}
+            <a href="{% url 'spaces:remove_tag_from_space' space.id tag.id %}">Supprimer</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'spaces:add_tag_to_space' space.id %}">Ajouter un tag</a>

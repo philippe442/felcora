@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}{{ space.name }} - Felcora{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1>{{ space.name }}</h1>
+    <a href="{% url 'core:add_tag_to_space' space.id %}" class="btn btn-primary">{% trans "Add a tag" %}</a>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<h2>{% trans "Associated Tags" %}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+    {% for tag in space.tags.all %}
+    <div class="card">
+        <h3>{{ tag.name }}</h3>
+        <p><small>UID: {{ tag.uid }}</small></p>
+        <a href="{% url 'core:remove_tag_from_space' space.id tag.id %}" class="btn btn-danger">{% trans "Suppress" %}</a>
+    </div>
+    {% empty %}
+    <div class="alert alert-warning">{% trans "No associated tag." %}</div>
+    {% endfor %}
+</div>
+<a href="{% url 'core:space_list' %}" class="btn btn-secondary" style="margin-top: 1rem;">{% trans "Back" %}</a>
+{% endblock %}

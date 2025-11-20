@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign in" %}{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 5rem auto; padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <!-- Sélecteur de langue -->
+    <div style="text-align: right; margin-bottom: 1.5rem;">
+        <form action="{% url 'set_language' %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <input name="next" type="hidden" value="{{ request.path }}">
+            <select name="language"
+                    onchange="this.form.submit()"
+                    style="background: var(--dark); color: white; border: none; border-radius: 4px; padding: 0.5rem;">
+                {% for lang in LANGUAGES %}
+                <option value="{{ lang.0 }}" {% if request.LANGUAGE_CODE == lang.0 %}selected{% endif %}>
+                    {{ lang.1 }}
+                </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    <!-- Titre -->
+    <h1 style="text-align: center; color: var(--primary); margin-bottom: 1.5rem;">{% trans "Login" %}</h1>
+
+    <!-- Messages d'erreur -->
+    {% if form.errors %}
+    <div style="color: red; margin-bottom: 1rem; text-align: center;">
+        {% trans "Invalid credentials. Please try again." %}
+    </div>
+    {% endif %}
+
+    <!-- Formulaire de connexion -->
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div style="margin-bottom: 1rem;">
+            <label for="id_username" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">{% trans "Username" %}</label>
+            <input type="text" name="username" id="id_username"
+                   style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;"
+                   required autofocus>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+            <label for="id_password" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">{% trans "Password" %}</label>
+            <input type="password" name="password" id="id_password"
+                   style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;"
+                   required>
+        </div>
+        <button type="submit"
+                style="width: 100%; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer;">
+            {% trans "Login" %}
+        </button>
+    </form>
+
+    <!-- Lien vers la page d'inscription -->
+    <div style="text-align: center; margin-top: 1.5rem;">
+        <a href="{% url 'register' %}" style="color: var(--dark);">{% trans "Create an account" %}</a>
+    </div>
+</div>
+{% endblock %}

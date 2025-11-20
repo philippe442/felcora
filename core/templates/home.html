@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block content %}
+<!-- Sélecteur de langue -->
+<div class="language-selector-container">
+<!-- home.html -->
+    <form method="post" action="{% url 'home_root' %}">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.path }}">
+        <select name="language" class="language-selector" onchange="this.form.submit()">
+            {% for lang_code, lang_name in LANGUAGES %}
+            <option value="{{ lang_code }}" {% if request.LANGUAGE_CODE == lang_code %}selected{% endif %}>
+                {{ lang_name }}
+            </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<!-- Conteneur principal -->
+<div class="home-container">
+    <h1 class="home-title">{% trans "Felcora" %}</h1>
+    <p class="home-subtitle">
+        {% trans "Felcora is an innovative solution to link physical objects to digital spaces via NFC tags with simplicity." %}
+    </p>
+
+    <div class="auth-buttons">
+        <a href="{% url 'login' %}" class="btn-login">
+            🔒 {% trans "Login" %}
+        </a>
+        <span class="auth-divider">{% trans "or" %}</span>
+        <a href="{% url 'core:register' %}" class="btn-register">
+            👤 {% trans "Create an account" %}
+        </a>
+    </div>
+
+    <!-- Features -->
+    <div class="features-section">
+        <h3 class="features-title">{% trans "Features" %}</h3>
+        <ul class="features-list">
+            <li>
+                <span class="feature-icon">🏷️</span>
+                <span>{% trans "Advanced management of NFC tags (NTAG424 DNA, DESFire, etc.)." %}</span>
+            </li>
+            <li>
+                <span class="feature-icon">🗂️</span>
+                <span>{% trans "Organization by customizable spaces." %}</span>
+            </li>
+            <li>
+                <span class="feature-icon">🔒</span>
+                <span>{% trans "Security and verified ownership via blockchain (coming soon)." %}</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="home-footer">
+        <p>{% trans "Project developed by" %} <a href="https://genitia.com">Genitia</a>.</p>
+        <p>{% trans "Test version — restricted access." %}</p>
+    </div>
+</div>
+{% endblock %}

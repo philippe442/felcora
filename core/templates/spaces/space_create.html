@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}{% trans "New Space" %} - Felcora{% endblock %}
+
+{% block content %}
+<h1>{% trans "Create a new space" %}</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="input-group">
+        <label for="{{ form.name.id_for_label }}">{% trans "Space name" %}</label>
+        {{ form.name }}
+    </div>
+    <button type="submit" class="btn btn-primary">{% trans "Create" %}</button>
+    <a href="{% url 'core:space_list' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
+</form>
+{% endblock %}

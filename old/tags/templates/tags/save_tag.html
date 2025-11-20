@@ -1,0 +1,8 @@
+<h1>Enregistrer/Modifier un tag NFC</h1>
+<p>UID: {{ tag.uid }}</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+</form>
+

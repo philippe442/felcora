@@ -1,0 +1,168 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-05 12:23+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: core/templates/base.html:15 core/templates/home.html:22
+msgid "Felcora"
+msgstr ""
+
+#: core/templates/base.html:19 core/templates/spaces/space_list.html:5
+#: core/templates/spaces/space_list.html:8
+msgid "My Spaces"
+msgstr ""
+
+#: core/templates/base.html:20 core/templates/spaces/space_create.html:5
+msgid "New Space"
+msgstr ""
+
+#: core/templates/base.html:21
+msgid "Hello"
+msgstr ""
+
+#: core/templates/base.html:24
+msgid "Log out"
+msgstr ""
+
+#: core/templates/home.html:24
+msgid ""
+"Felcora is an innovative solution to link physical objects to digital spaces "
+"via NFC tags with simplicity."
+msgstr ""
+
+#: core/templates/home.html:29 core/templates/registration/login.html:26
+#: core/templates/registration/login.html:52
+msgid "Login"
+msgstr ""
+
+#: core/templates/home.html:31
+msgid "or"
+msgstr ""
+
+#: core/templates/home.html:33 core/templates/registration/login.html:58
+#: core/templates/registration/register.html:4
+#: core/templates/registration/register.html:8
+msgid "Create an account"
+msgstr ""
+
+#: core/templates/home.html:39
+msgid "Features"
+msgstr ""
+
+#: core/templates/home.html:43
+msgid "Advanced management of NFC tags (NTAG424 DNA, DESFire, etc.)."
+msgstr ""
+
+#: core/templates/home.html:47
+msgid "Organization by customizable spaces."
+msgstr ""
+
+#: core/templates/home.html:51
+msgid "Security and verified ownership via blockchain (coming soon)."
+msgstr ""
+
+#: core/templates/home.html:57
+msgid "Project developed by"
+msgstr ""
+
+#: core/templates/home.html:58
+msgid "Test version — restricted access."
+msgstr ""
+
+#: core/templates/registration/login.html:4
+msgid "Sign in"
+msgstr ""
+
+#: core/templates/registration/login.html:31
+msgid "Invalid credentials. Please try again."
+msgstr ""
+
+#: core/templates/registration/login.html:39
+msgid "Username"
+msgstr ""
+
+#: core/templates/registration/login.html:45
+msgid "Password"
+msgstr ""
+
+#: core/templates/registration/register.html:13
+msgid "Sign up"
+msgstr ""
+
+#: core/templates/spaces/space_create.html:8
+msgid "Create a new space"
+msgstr ""
+
+#: core/templates/spaces/space_create.html:12
+msgid "Space name"
+msgstr ""
+
+#: core/templates/spaces/space_create.html:15
+msgid "Create"
+msgstr ""
+
+#: core/templates/spaces/space_create.html:16
+msgid "Cancel"
+msgstr ""
+
+#: core/templates/spaces/space_detail.html:10
+msgid "Add a tag"
+msgstr ""
+
+#: core/templates/spaces/space_detail.html:19
+msgid "Associated Tags"
+msgstr ""
+
+#: core/templates/spaces/space_detail.html:25
+msgid "Suppress"
+msgstr ""
+
+#: core/templates/spaces/space_detail.html:28
+msgid "No associated tag."
+msgstr ""
+
+#: core/templates/spaces/space_detail.html:31
+msgid "Back"
+msgstr ""
+
+#: core/templates/spaces/space_list.html:18
+msgid "Associated Tags."
+msgstr ""
+
+#: core/templates/spaces/space_list.html:19
+msgid "View"
+msgstr ""
+
+#: core/templates/spaces/space_list.html:22
+msgid "No Space Created."
+msgstr ""
+
+#: core/templates/spaces/space_list.html:25
+msgid "Create a Space"
+msgstr ""
+
+#: felcora/settings.py:133
+msgid "Français"
+msgstr ""
+
+#: felcora/settings.py:134
+msgid "English"
+msgstr ""
+
+#: felcora/settings.py:135
+msgid "Italiano"
+msgstr ""
