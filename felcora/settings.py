@@ -156,8 +156,8 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'core/static')]  # Pour les fichiers 
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-
-LOGIN_REDIRECT_URL = '/spaces/create/'  # Redirige après login
+LOGIN_REDIRECT_URL = '/spaces/'  # Redirige après login
+LOGOUT_REDIRECT_URL = '/'
 LOGIN_URL = 'login'       # URL de login par défaut
 
 # Geonames
